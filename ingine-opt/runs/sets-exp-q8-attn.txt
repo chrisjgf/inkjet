@@ -1,0 +1,1 @@
+SETS exp-q8-attn: code 243.94 prose 189.78 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

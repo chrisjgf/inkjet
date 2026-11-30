@@ -1,0 +1,31 @@
+13:55:35 c1 median 212.93 [295.5, 222.13, 182.18, 203.73, 222.28, 181.55]
+13:55:40 c4 aggregate 393.03
+13:55:40 prefill ~4096 8329.8 tok/s over 3300 tokens
+13:55:43 prefill ~32768 8506.6 tok/s over 25552 tokens
+{
+ "name": "exp-q8-attn-head",
+ "time": "2026-11-26T13:55:20",
+ "ttft_short_ms": 34.8,
+ "c1_decode": 212.93,
+ "c1_all": [
+  295.5,
+  222.13,
+  182.18,
+  203.73,
+  222.28,
+  181.55
+ ],
+ "c4_aggregate": 393.03,
+ "c4_per_stream": [
+  164.09,
+  119.85,
+  102.76,
+  124.22
+ ],
+ "prefill_4096": 8329.8,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8506.6,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

@@ -1,0 +1,129 @@
+diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
+index 88cc561..de74370 100644
+--- a/native/CMakeLists.txt
++++ b/native/CMakeLists.txt
+@@ -1,14 +1,13 @@
+ # Adapted from fngine (github.com/satellitedown/fngine, Apache-2.0) for ingine.
+ cmake_minimum_required(VERSION 3.28)
+ 
+-# Squidling supports sm_89 (RTX 4090 / Ada) and sm_120a (RTX 5090 / Blackwell). Set and validate
+-# the architecture before CUDA compiler detection.
++# Squidling supports sm_86 (Ampere / A6000 / 3090), sm_89 (RTX 4090 / Ada), and sm_120a (RTX 5090 / Blackwell).
+ if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+   set(CMAKE_CUDA_ARCHITECTURES 89 CACHE STRING "CUDA architectures to build")
+ endif()
+-if(NOT CMAKE_CUDA_ARCHITECTURES STREQUAL "89" AND NOT CMAKE_CUDA_ARCHITECTURES STREQUAL "120a")
++if(NOT CMAKE_CUDA_ARCHITECTURES STREQUAL "86" AND NOT CMAKE_CUDA_ARCHITECTURES STREQUAL "89" AND NOT CMAKE_CUDA_ARCHITECTURES STREQUAL "120a")
+   message(FATAL_ERROR
+-    "Squidling supports CMAKE_CUDA_ARCHITECTURES=89 or 120a; got "
++    "Squidling supports CMAKE_CUDA_ARCHITECTURES=86, 89 or 120a; got "
+     "'${CMAKE_CUDA_ARCHITECTURES}'")
+ endif()
+ if(CMAKE_CUDA_ARCHITECTURES STREQUAL "120a")
+diff --git a/native/src/kernels/dense/gemv.cu b/native/src/kernels/dense/gemv.cu
+index a0e20ef..f74be46 100644
+--- a/native/src/kernels/dense/gemv.cu
++++ b/native/src/kernels/dense/gemv.cu
+@@ -236,12 +236,17 @@ __device__ __forceinline__ uint32_t e4m3x2_to_bf16x2(uint32_t u) {
+   uint32_t r;
+   asm("cvt.rn.bf16x2.e4m3x2 %0, %1;" : "=r"(r) : "h"(static_cast<unsigned short>(u)));
+   return r;
+-#else
++#elif defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 890
+   uint32_t h2;
+   asm("cvt.rn.f16x2.e4m3x2 %0, %1;" : "=r"(h2) : "h"(static_cast<unsigned short>(u)));
+   const float2 f = __half22float2(*reinterpret_cast<const __half2*>(&h2));
+   const __nv_bfloat162 b = __floats2bfloat162_rn(f.x, f.y);
+   return *reinterpret_cast<const uint32_t*>(&b);
++#else
++  const __half2_raw h2 = __nv_cvt_fp8x2_to_halfraw2(static_cast<__nv_fp8x2_storage_t>(u & 0xffffu), __NV_E4M3);
++  const float2 f = __half22float2(*reinterpret_cast<const __half2*>(&h2));
++  const __nv_bfloat162 b = __floats2bfloat162_rn(f.x, f.y);
++  return *reinterpret_cast<const uint32_t*>(&b);
+ #endif
+ }
+ 
+diff --git a/native/src/kernels/draft/draft_device.cuh b/native/src/kernels/draft/draft_device.cuh
+index 8ef688c..c031aca 100644
+--- a/native/src/kernels/draft/draft_device.cuh
++++ b/native/src/kernels/draft/draft_device.cuh
+@@ -28,12 +28,17 @@ __device__ __forceinline__ uint32_t e4m3x2_to_bf16x2(uint32_t u) {
+ #if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1200
+   const __nv_bfloat162_raw b = __nv_cvt_fp8x2_to_bf162raw(static_cast<__nv_fp8x2_storage_t>(u & 0xffffu), __NV_E4M3);
+   return uint32_t(b.x) | (uint32_t(b.y) << 16);
+-#else
++#elif defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 890
+   uint32_t h2;
+   asm("cvt.rn.f16x2.e4m3x2 %0, %1;" : "=r"(h2) : "h"(static_cast<unsigned short>(u)));
+   const float2 f = __half22float2(*reinterpret_cast<const __half2*>(&h2));
+   const __nv_bfloat162 b = __floats2bfloat162_rn(f.x, f.y);
+   return *reinterpret_cast<const uint32_t*>(&b);
++#else
++  const __half2_raw h2 = __nv_cvt_fp8x2_to_halfraw2(static_cast<__nv_fp8x2_storage_t>(u & 0xffffu), __NV_E4M3);
++  const float2 f = __half22float2(*reinterpret_cast<const __half2*>(&h2));
++  const __nv_bfloat162 b = __floats2bfloat162_rn(f.x, f.y);
++  return *reinterpret_cast<const uint32_t*>(&b);
+ #endif
+ }
+ 
+diff --git a/native/src/kernels/moe/moe.cu b/native/src/kernels/moe/moe.cu
+index 4870a54..29f0f5e 100644
+--- a/native/src/kernels/moe/moe.cu
++++ b/native/src/kernels/moe/moe.cu
+@@ -49,6 +49,7 @@
+ 
+ #include <cuda_bf16.h>
+ #include <cuda_fp16.h>
++#include <cuda_fp8.h>
+ 
+ #include <cstdint>
+ #include <stdexcept>
+@@ -160,9 +161,14 @@ __device__ __forceinline__ Chunk<FMT> load_chunk(const uint8_t* codes, const uin
+ // ------------------------------------------------------------------------------------------ decode
+ 
+ __device__ __forceinline__ uint32_t f16x2_from_e4m3x2(uint16_t v) {
++#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 890
+     uint32_t r;
+     asm("cvt.rn.f16x2.e4m3x2 %0, %1;" : "=r"(r) : "h"(v));
+     return r;
++#else
++    const __half2_raw h = __nv_cvt_fp8x2_to_halfraw2(static_cast<__nv_fp8x2_storage_t>(v), __NV_E4M3);
++    return *reinterpret_cast<const uint32_t*>(&h);
++#endif
+ }
+ 
+ __device__ __forceinline__ void f16x2_from_e2m1x4(uint32_t w, uint32_t (&h)[4]) {
+diff --git a/native/src/model/runtime.cpp b/native/src/model/runtime.cpp
+index 961ebce..f72bd21 100644
+--- a/native/src/model/runtime.cpp
++++ b/native/src/model/runtime.cpp
+@@ -434,18 +434,29 @@ GraphExec Runtime::capture_switch(const std::function<void(cudaStream_t, cudaGra
+     cudaStreamCaptureStatus status;
+     cudaGraph_t g = nullptr;
+     const cudaGraphNode_t* deps = nullptr;
++#if CUDART_VERSION >= 13000
+     const cudaGraphEdgeData* edges = nullptr;
+     std::size_t n = 0;
+     CUDA_CHECK(cudaStreamGetCaptureInfo(s, &status, nullptr, &g, &deps, &edges, &n));
++#else
++    std::size_t n = 0;
++    CUDA_CHECK(cudaStreamGetCaptureInfo(s, &status, nullptr, &g, &deps, &n));
++#endif
+     cudaGraphNodeParams p{};
+     p.type = cudaGraphNodeTypeConditional;
+     p.conditional.handle = handle;
+     p.conditional.type = cudaGraphCondTypeSwitch;
+     p.conditional.size = unsigned(verify_widths_.size());
+     cudaGraphNode_t node = nullptr;
++#if CUDART_VERSION >= 13000
+     CUDA_CHECK(cudaGraphAddNode(&node, g, deps, edges, n, &p));
+     bodies = p.conditional.phGraph_out;
+     CUDA_CHECK(cudaStreamUpdateCaptureDependencies(s, &node, nullptr, 1, cudaStreamSetCaptureDependencies));
++#else
++    CUDA_CHECK(cudaGraphAddNode(&node, g, deps, n, &p));
++    bodies = p.conditional.phGraph_out;
++    CUDA_CHECK(cudaStreamUpdateCaptureDependencies(s, &node, 1, cudaStreamSetCaptureDependencies));
++#endif
+   });
+   for (std::size_t i = 0; i < verify_widths_.size(); ++i)
+     captured(bodies[i], [&] { branch(s, verify_widths_[i]); });

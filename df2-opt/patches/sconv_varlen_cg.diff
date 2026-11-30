@@ -1,0 +1,19 @@
+--- /home/user/dev/llm/inkling-2-mini/df2-opt/patches/sconv_swa_attn.py.orig	2026-11-25 01:14:10.038592159 +0000
++++ /home/user/dev/llm/inkling-2-mini/vllm-venv-df2-opt/lib/python3.12/site-packages/vllm/models/inkling/nvidia/sconv_swa_attn.py	2026-11-25 01:14:10.058592430 +0000
+@@ -49,8 +49,15 @@
+     query_start: torch.Tensor  # [T] int32 first x-row of each token's request
+ 
+ 
++import os as _os
++
++
+ class InklingSconvMetadataBuilder(AttentionMetadataBuilder[InklingSconvMetadata]):
+-    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH
++    _cudagraph_support: ClassVar[AttentionCGSupport] = (
++        AttentionCGSupport.ALWAYS
++        if _os.environ.get("INKLING2_VARLEN_CG", "0") == "1"
++        else AttentionCGSupport.UNIFORM_BATCH
++    )
+ 
+     def __init__(
+         self,

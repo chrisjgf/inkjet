@@ -1,0 +1,18 @@
+01:24:58 c1 median None []
+01:25:19 long {'prompt_tokens': 125006, 'ttft_s': 19.7, 'prefill': 6349.8, 'decode': 195.47, 'retrieval': '3/3'}
+{
+ "name": "exp-combo-125k",
+ "time": "2026-11-25T01:24:58",
+ "ttft_short_ms": 45.3,
+ "c1_decode": null,
+ "c1_all": [],
+ "long": {
+  "prompt_tokens": 125006,
+  "ttft_s": 19.7,
+  "prefill": 6349.8,
+  "decode": 195.47,
+  "retrieval": "3/3"
+ },
+ "ok": true,
+ "flags": []
+}

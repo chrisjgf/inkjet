@@ -1,0 +1,9 @@
+  humaneval 20/164 (12s)
+  humaneval 40/164 (24s)
+  humaneval 60/164 (37s)
+  humaneval 80/164 (59s)
+  humaneval 100/164 (81s)
+  humaneval 120/164 (113s)
+  humaneval 140/164 (143s)
+  humaneval 160/164 (163s)
+{"n": 164, "truncated": 1, "errors": 0, "mean_completion_tokens": 918, "pass@1": 0.9695121951219512}

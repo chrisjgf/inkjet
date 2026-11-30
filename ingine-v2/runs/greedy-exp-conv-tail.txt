@@ -1,0 +1,1 @@
+GREEDY_EXACT 5/8

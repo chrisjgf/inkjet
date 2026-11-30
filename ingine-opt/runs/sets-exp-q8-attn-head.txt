@@ -1,0 +1,1 @@
+SETS exp-q8-attn-head: code 254.19 prose 193.5 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

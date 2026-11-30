@@ -1,0 +1,31 @@
+22:03:36 c1 median 146.04 [244.63, 151.69, 127.35, 140.39, 196.51, 127.07]
+22:03:42 c4 aggregate 320.39
+22:03:42 prefill ~4096 8901.7 tok/s over 3300 tokens
+22:03:45 prefill ~32768 8514.9 tok/s over 25552 tokens
+{
+ "name": "cmp-vllm",
+ "time": "2026-11-24T22:03:16",
+ "ttft_short_ms": 50.5,
+ "c1_decode": 146.04,
+ "c1_all": [
+  244.63,
+  151.69,
+  127.35,
+  140.39,
+  196.51,
+  127.07
+ ],
+ "c4_aggregate": 320.39,
+ "c4_per_stream": [
+  104.79,
+  92.4,
+  81.32,
+  86.87
+ ],
+ "prefill_4096": 8901.7,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8514.9,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

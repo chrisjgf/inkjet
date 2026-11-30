@@ -1,0 +1,1 @@
+SETS exp-conv-tail: code 269.25 prose 198.24 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

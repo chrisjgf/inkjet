@@ -1,0 +1,1 @@
+SETS exp-q8-all: code 220.24 prose 156.53 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

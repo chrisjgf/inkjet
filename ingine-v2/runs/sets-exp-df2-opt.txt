@@ -1,0 +1,1 @@
+SETS exp-df2-opt: code 273.49 prose 190.09 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

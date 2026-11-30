@@ -1,0 +1,24 @@
+[
+  {
+    "label": "k30-attn-mma2",
+    "prompt_tokens": 25029,
+    "prefill_s": 10.27,
+    "prefill_tok_s": 2435.9,
+    "gen_tokens": 93,
+    "gen_wall_s": 11.1,
+    "decode_tok_s": 113.4,
+    "finish": "stop",
+    "visible_chars": 259
+  },
+  {
+    "label": "k30-attn-mma2",
+    "prompt_tokens": 79909,
+    "prefill_s": 36.29,
+    "prefill_tok_s": 2201.8,
+    "gen_tokens": 93,
+    "gen_wall_s": 37.62,
+    "decode_tok_s": 70.2,
+    "finish": "stop",
+    "visible_chars": 271
+  }
+]

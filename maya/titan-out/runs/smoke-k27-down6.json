@@ -1,0 +1,25 @@
+{
+ "label": "k27-down6",
+ "time": "2026-11-24T21:02:23Z",
+ "ok": true,
+ "rows": [
+  {
+   "q": "What is the capital of Australia? Answer with one word.",
+   "want": "canberra",
+   "ok": true,
+   "text": "Canberra\n"
+  },
+  {
+   "q": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "ok": true,
+   "text": "391"
+  },
+  {
+   "q": "Repeat this exactly and nothing else: zebra-4417-quartz",
+   "want": "zebra-4417-quartz",
+   "ok": true,
+   "text": "zebra-4417-quartz"
+  }
+ ]
+}

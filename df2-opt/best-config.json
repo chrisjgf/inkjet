@@ -1,0 +1,35 @@
+{
+  "name": "exp-combo",
+  "venv": "/home/user/dev/llm/inkling-2-mini/vllm-venv-df2-opt",
+  "script": "/home/user/dev/llm/inkling-2-mini/df2-opt/serve.sh",
+  "systemd_unit": "/home/user/.config/systemd/user/titan-inkling-df2.service",
+  "env": {
+    "FOREGROUND": "1",
+    "PORT": "8000",
+    "TITAN_LL_GEMM": "1",
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "DFLASH2_DRAFT_QUANT": "int8",
+    "DFLASH2_DRAFT_QUANT_LAYERS": "1",
+    "ADAPTIVE": "1",
+    "INKLING2_VARLEN_CG": "1"
+  },
+  "speculative_config": {
+    "method": "dflash",
+    "model": "/home/user/dev/llm/inkling-2-mini/hf/Inkling-2-Mini-DFlash2",
+    "num_speculative_tokens": 7,
+    "enable_adaptive_verification": true
+  },
+  "measured_2026_11_25": {
+    "step_greedy_tok_s": 203.27,
+    "sets_code_tok_s": 216.09,
+    "sets_prose_tok_s": 181.71,
+    "bench_c1_tok_s": [185.74, 187.67],
+    "bench_c4_agg_tok_s": [421.57, 444.19],
+    "prefill_4k_tok_s": [8305.3, 8785.4],
+    "prefill_32k_tok_s": [8496.1, 8517.8],
+    "needle_125k": ["3/3", "3/3"],
+    "vram_gib_per_card": 43.8,
+    "kv_cache_tokens": 400575
+  }
+}

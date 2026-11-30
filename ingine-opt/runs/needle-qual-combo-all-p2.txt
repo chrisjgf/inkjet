@@ -1,0 +1,18 @@
+14:13:45 c1 median None []
+14:14:06 long {'prompt_tokens': 125006, 'ttft_s': 19.1, 'prefill': 6540.3, 'decode': 213.18, 'retrieval': '3/3'}
+{
+ "name": "qual-combo-all-125k",
+ "time": "2026-11-26T14:13:45",
+ "ttft_short_ms": 41.3,
+ "c1_decode": null,
+ "c1_all": [],
+ "long": {
+  "prompt_tokens": 125006,
+  "ttft_s": 19.1,
+  "prefill": 6540.3,
+  "decode": 213.18,
+  "retrieval": "3/3"
+ },
+ "ok": true,
+ "flags": []
+}

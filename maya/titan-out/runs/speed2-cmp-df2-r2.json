@@ -1,0 +1,35 @@
+[
+  {
+    "label": "cmp-df2-r2",
+    "prompt_tokens": 3096,
+    "prefill_s": 0.34,
+    "prefill_tok_s": 8980.7,
+    "gen_tokens": 788,
+    "gen_wall_s": 2.77,
+    "decode_tok_s": 325.4,
+    "finish": "stop",
+    "visible_chars": 443
+  },
+  {
+    "label": "cmp-df2-r2",
+    "prompt_tokens": 25029,
+    "prefill_s": 2.89,
+    "prefill_tok_s": 8647.5,
+    "gen_tokens": 800,
+    "gen_wall_s": 5.71,
+    "decode_tok_s": 284.2,
+    "finish": "length",
+    "visible_chars": 0
+  },
+  {
+    "label": "cmp-df2-r2",
+    "prompt_tokens": 79909,
+    "prefill_s": 10.96,
+    "prefill_tok_s": 7290.9,
+    "gen_tokens": 800,
+    "gen_wall_s": 13.79,
+    "decode_tok_s": 283.1,
+    "finish": "length",
+    "visible_chars": 252
+  }
+]

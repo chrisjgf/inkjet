@@ -1,0 +1,39 @@
+21:56:51 c1 median 168.44 [236.76, 168.33, 147.47, 168.54, 254.21, 154.59]
+21:56:56 c4 aggregate 376.82
+21:56:56 prefill ~4096 8907.5 tok/s over 3300 tokens
+21:56:59 prefill ~32768 8532.3 tok/s over 25552 tokens
+21:57:19 long {'prompt_tokens': 121188, 'ttft_s': 18.8, 'prefill': 6436.7, 'decode': 229.01, 'retrieval': '3/3'}
+{
+ "name": "cmp-df2",
+ "time": "2026-11-24T21:56:33",
+ "ttft_short_ms": 37.4,
+ "c1_decode": 168.44,
+ "c1_all": [
+  236.76,
+  168.33,
+  147.47,
+  168.54,
+  254.21,
+  154.59
+ ],
+ "c4_aggregate": 376.82,
+ "c4_per_stream": [
+  119.45,
+  98.73,
+  95.35,
+  98.02
+ ],
+ "prefill_4096": 8907.5,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8532.3,
+ "prefill_32768_tokens": 25552,
+ "long": {
+  "prompt_tokens": 121188,
+  "ttft_s": 18.8,
+  "prefill": 6436.7,
+  "decode": 229.01,
+  "retrieval": "3/3"
+ },
+ "ok": true,
+ "flags": []
+}

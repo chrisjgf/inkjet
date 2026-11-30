@@ -1,0 +1,11 @@
+  ifeval 20/200 (24s)
+  ifeval 40/200 (62s)
+  ifeval 60/200 (88s)
+  ifeval 80/200 (134s)
+  ifeval 100/200 (160s)
+  ifeval 120/200 (192s)
+  ifeval 140/200 (218s)
+  ifeval 160/200 (244s)
+  ifeval 180/200 (282s)
+  ifeval 200/200 (327s)
+{"n": 200, "truncated": 2, "errors": 0, "mean_completion_tokens": 1145, "prompt_level_strict_acc": 0.91, "prompt_level_loose_acc": 0.925, "inst_level_strict_acc": 0.9261744966442953}

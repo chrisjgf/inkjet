@@ -1,0 +1,35 @@
+[
+  {
+    "label": "m04-ep",
+    "prompt_tokens": 3097,
+    "prefill_s": 1.05,
+    "prefill_tok_s": 2940.8,
+    "gen_tokens": 81,
+    "gen_wall_s": 2.39,
+    "decode_tok_s": 60.6,
+    "finish": "stop",
+    "visible_chars": 217
+  },
+  {
+    "label": "m04-ep",
+    "prompt_tokens": 25029,
+    "prefill_s": 8.15,
+    "prefill_tok_s": 3071.3,
+    "gen_tokens": 171,
+    "gen_wall_s": 11.45,
+    "decode_tok_s": 51.8,
+    "finish": "stop",
+    "visible_chars": 462
+  },
+  {
+    "label": "m04-ep",
+    "prompt_tokens": 79909,
+    "prefill_s": 29.6,
+    "prefill_tok_s": 2699.2,
+    "gen_tokens": 583,
+    "gen_wall_s": 44.47,
+    "decode_tok_s": 39.2,
+    "finish": "stop",
+    "visible_chars": 1910
+  }
+]

@@ -1,0 +1,6 @@
+2026-11-24T22:13:54Z
+0, 23630 MiB, 49140 MiB, 86, 277.71 W
+1, 23622 MiB, 49140 MiB, 58, 25.71 W
+1203665, 23620 MiB, /home/user/dev/llm/inkling-2-mini/maya/maya-inkling-mini/build/maya-ik2
+1203710, 23612 MiB, /home/user/dev/llm/inkling-2-mini/maya/maya-inkling-mini/build/maya-ik2
+Mem:             125          13          51           0          61         111

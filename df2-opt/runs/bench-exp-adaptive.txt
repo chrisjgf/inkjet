@@ -1,0 +1,31 @@
+01:20:07 c1 median 172.81 [261.52, 168.13, 162.69, 177.48, 246.58, 165.09]
+01:20:12 c4 aggregate 412.08
+01:20:12 prefill ~4096 8299.3 tok/s over 3300 tokens
+01:20:15 prefill ~32768 8493.2 tok/s over 25552 tokens
+{
+ "name": "exp-adaptive",
+ "time": "2026-11-25T01:19:50",
+ "ttft_short_ms": 38.0,
+ "c1_decode": 172.81,
+ "c1_all": [
+  261.52,
+  168.13,
+  162.69,
+  177.48,
+  246.58,
+  165.09
+ ],
+ "c4_aggregate": 412.08,
+ "c4_per_stream": [
+  126.14,
+  129.03,
+  104.37,
+  120.33
+ ],
+ "prefill_4096": 8299.3,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8493.2,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

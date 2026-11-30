@@ -1,0 +1,22 @@
+# titan user unit for Inkling 2 Mini (vLLM TP2 + DFlash2 drafter) as the engine on 127.0.0.1:8000.
+# Source: dev-host inkjet/maya/titan/titan-inkling-df2.service
+# NOT installed by the 2026-11-24 run. Install, switch and rollback steps: maya/RESULTS.md section 8.
+# Modelled on titan-hybrid.service (Type, Restart, KillMode, TimeoutStopSec, StartLimit*, WantedBy).
+[Unit]
+Description=Inkling 2 Mini (vLLM TP2 + DFlash2 k=7) on 127.0.0.1:8000
+Conflicts=titan-hybrid.service
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+
+[Service]
+Type=simple
+Environment=FOREGROUND=1
+Environment=PORT=8000
+ExecStart=/bin/bash %h/dev/llm/inkling-2-mini/maya/serve-df2.sh titan-inkling-df2
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStopSec=180
+
+[Install]
+WantedBy=default.target

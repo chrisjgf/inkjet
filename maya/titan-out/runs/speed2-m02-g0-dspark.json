@@ -1,0 +1,35 @@
+[
+  {
+    "label": "m02-g0-dspark",
+    "prompt_tokens": 3097,
+    "prefill_s": 1.37,
+    "prefill_tok_s": 2263.3,
+    "gen_tokens": 93,
+    "gen_wall_s": 1.95,
+    "decode_tok_s": 159.1,
+    "finish": "stop",
+    "visible_chars": 271
+  },
+  {
+    "label": "m02-g0-dspark",
+    "prompt_tokens": 25028,
+    "prefill_s": 9.98,
+    "prefill_tok_s": 2509.0,
+    "gen_tokens": 406,
+    "gen_wall_s": 12.17,
+    "decode_tok_s": 185.4,
+    "finish": "stop",
+    "visible_chars": 1124
+  },
+  {
+    "label": "m02-g0-dspark",
+    "prompt_tokens": 79909,
+    "prefill_s": 35.65,
+    "prefill_tok_s": 2241.2,
+    "gen_tokens": 673,
+    "gen_wall_s": 42.77,
+    "decode_tok_s": 94.6,
+    "finish": "stop",
+    "visible_chars": 2438
+  }
+]

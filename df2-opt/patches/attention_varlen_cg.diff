@@ -1,0 +1,23 @@
+--- /home/user/dev/llm/inkling-2-mini/df2-opt/patches/attention.py.orig	2026-11-25 01:14:10.040592186 +0000
++++ /home/user/dev/llm/inkling-2-mini/vllm-venv-df2-opt/lib/python3.12/site-packages/vllm/models/inkling2/nvidia/attention.py	2026-11-25 01:14:10.059592443 +0000
+@@ -72,10 +72,20 @@
+     seq_lens_cpu: np.ndarray = field(default_factory=lambda: np.empty(0, np.int64))
+ 
+ 
++import os as _os
++from vllm.v1.attention.backend import AttentionCGSupport as _AttentionCGSupport
++
++
+ class Inkling2AttentionMetadataBuilder(FlashAttentionMetadataBuilder):
+     """Orders decode/verify requests first and records the split, so that a
+     mixed batch runs its decode part on `rel_decode_attention`."""
+ 
++    _cudagraph_support = (
++        _AttentionCGSupport.ALWAYS
++        if _os.environ.get("INKLING2_VARLEN_CG", "0") == "1"
++        else FlashAttentionMetadataBuilder._cudagraph_support
++    )
++
+     def __init__(self, *args, **kwargs) -> None:
+         super().__init__(*args, **kwargs)
+         self._init_reorder_batch_threshold(1, supports_spec_as_decode=True)

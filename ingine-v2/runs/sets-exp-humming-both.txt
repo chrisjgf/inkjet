@@ -1,0 +1,1 @@
+SETS exp-humming-both: code 259.23 prose 199.0 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

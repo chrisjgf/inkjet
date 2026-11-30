@@ -1,0 +1,35 @@
+[
+  {
+    "label": "cmp-vllm-r2",
+    "prompt_tokens": 3097,
+    "prefill_s": 0.34,
+    "prefill_tok_s": 8980.8,
+    "gen_tokens": 425,
+    "gen_wall_s": 1.65,
+    "decode_tok_s": 326.5,
+    "finish": "stop",
+    "visible_chars": 271
+  },
+  {
+    "label": "cmp-vllm-r2",
+    "prompt_tokens": 25029,
+    "prefill_s": 2.89,
+    "prefill_tok_s": 8653.1,
+    "gen_tokens": 800,
+    "gen_wall_s": 5.73,
+    "decode_tok_s": 281.8,
+    "finish": "length",
+    "visible_chars": 0
+  },
+  {
+    "label": "cmp-vllm-r2",
+    "prompt_tokens": 79909,
+    "prefill_s": 10.94,
+    "prefill_tok_s": 7301.1,
+    "gen_tokens": 800,
+    "gen_wall_s": 13.88,
+    "decode_tok_s": 272.1,
+    "finish": "length",
+    "visible_chars": 0
+  }
+]

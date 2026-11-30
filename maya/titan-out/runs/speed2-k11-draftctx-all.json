@@ -1,0 +1,24 @@
+[
+  {
+    "label": "k11-draftctx-all",
+    "prompt_tokens": 25029,
+    "prefill_s": 10.35,
+    "prefill_tok_s": 2417.2,
+    "gen_tokens": 81,
+    "gen_wall_s": 11.1,
+    "decode_tok_s": 109.1,
+    "finish": "stop",
+    "visible_chars": 217
+  },
+  {
+    "label": "k11-draftctx-all",
+    "prompt_tokens": 79909,
+    "prefill_s": 36.63,
+    "prefill_tok_s": 2181.3,
+    "gen_tokens": 800,
+    "gen_wall_s": 42.2,
+    "decode_tok_s": 143.8,
+    "finish": "length",
+    "visible_chars": 2359
+  }
+]

@@ -1,0 +1,11 @@
+  gsm8k 20/200 (10s)
+  gsm8k 40/200 (17s)
+  gsm8k 60/200 (25s)
+  gsm8k 80/200 (33s)
+  gsm8k 100/200 (39s)
+  gsm8k 120/200 (49s)
+  gsm8k 140/200 (56s)
+  gsm8k 160/200 (63s)
+  gsm8k 180/200 (71s)
+  gsm8k 200/200 (78s)
+{"n": 200, "truncated": 0, "errors": 0, "mean_completion_tokens": 383, "accuracy": 0.96}

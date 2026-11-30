@@ -1,0 +1,671 @@
+{
+ "since": 1795550990.689464,
+ "models": {
+  "m01-g0-plain.json": {
+   "since": 1795550990.6894925,
+   "bands": {
+    "base": {
+     "input": 218126,
+     "cached": 0,
+     "output": 18320,
+     "requests": 59
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "m01-g0-plain"
+  },
+  "m02-g1-dspark.json": {
+   "since": 1795551361.9291182,
+   "bands": {
+    "base": {
+     "input": 27852,
+     "cached": 0,
+     "output": 19832,
+     "requests": 61
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "m02-g1-dspark"
+  },
+  "m03-tp.json": {
+   "since": 1795552581.60331,
+   "bands": {
+    "base": {
+     "input": 217140,
+     "cached": 0,
+     "output": 9019,
+     "requests": 34
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "m03-tp"
+  },
+  "m04-ep.json": {
+   "since": 1795552832.726202,
+   "bands": {
+    "base": {
+     "input": 217141,
+     "cached": 0,
+     "output": 9868,
+     "requests": 34
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "m04-ep"
+  },
+  "k00-ctl-a.json": {
+   "since": 1795553391.8746004,
+   "bands": {
+    "base": {
+     "input": 210947,
+     "cached": 0,
+     "output": 8978,
+     "requests": 32
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k00-ctl-a"
+  },
+  "k01-width4.json": {
+   "since": 1795553567.0198824,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 8906,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k01-width4"
+  },
+  "k02-width6.json": {
+   "since": 1795553647.593073,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 9097,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k02-width6"
+  },
+  "k03-width7.json": {
+   "since": 1795553728.428992,
+   "bands": {
+    "base": {
+     "input": 335,
+     "cached": 0,
+     "output": 1826,
+     "requests": 9
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k03-width7"
+  },
+  "k22-cand0.json": {
+   "since": 1795553743.7526643,
+   "bands": {
+    "base": {
+     "input": 897,
+     "cached": 0,
+     "output": 7137,
+     "requests": 23
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k22-cand0"
+  },
+  "k04-width8.json": {
+   "since": 1795553806.5225143,
+   "bands": {
+    "base": {
+     "input": 374,
+     "cached": 0,
+     "output": 2328,
+     "requests": 10
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k04-width8"
+  },
+  "k23-expert-mma0.json": {
+   "since": 1795553826.5241945,
+   "bands": {
+    "base": {
+     "input": 897,
+     "cached": 0,
+     "output": 7072,
+     "requests": 23
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k23-expert-mma0"
+  },
+  "k05-adapt0.json": {
+   "since": 1795553885.6335514,
+   "bands": {
+    "base": {
+     "input": 374,
+     "cached": 0,
+     "output": 2263,
+     "requests": 10
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k05-adapt0"
+  },
+  "k24-split4.json": {
+   "since": 1795553906.4122024,
+   "bands": {
+    "base": {
+     "input": 999,
+     "cached": 0,
+     "output": 8115,
+     "requests": 26
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k24-split4"
+  },
+  "k06-adapt0-width3.json": {
+   "since": 1795553977.3163316,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 8817,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k06-adapt0-width3"
+  },
+  "k26-down2.json": {
+   "since": 1795554063.232751,
+   "bands": {
+    "base": {
+     "input": 85,
+     "cached": 0,
+     "output": 15,
+     "requests": 3
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k26-down2"
+  },
+  "k07-probe4.json": {
+   "since": 1795554065.6306763,
+   "bands": {
+    "base": {
+     "input": 1037,
+     "cached": 0,
+     "output": 8740,
+     "requests": 27
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k07-probe4"
+  },
+  "k27-down6.json": {
+   "since": 1795554141.7853222,
+   "bands": {
+    "base": {
+     "input": 103,
+     "cached": 0,
+     "output": 31,
+     "requests": 4
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k27-down6"
+  },
+  "k08-probe16.json": {
+   "since": 1795554146.7809653,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 8702,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k08-probe16"
+  },
+  "k28-down8.json": {
+   "since": 1795554219.797463,
+   "bands": {
+    "base": {
+     "input": 103,
+     "cached": 0,
+     "output": 31,
+     "requests": 4
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k28-down8"
+  },
+  "k09-decay070.json": {
+   "since": 1795554223.8860807,
+   "bands": {
+    "base": {
+     "input": 999,
+     "cached": 0,
+     "output": 8355,
+     "requests": 26
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k09-decay070"
+  },
+  "k29-attn-mma0.json": {
+   "since": 1795554297.6698153,
+   "bands": {
+    "base": {
+     "input": 26100,
+     "cached": 0,
+     "output": 8857,
+     "requests": 29
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k29-attn-mma0"
+  },
+  "k11-draftctx-all.json": {
+   "since": 1795554384.7740426,
+   "bands": {
+    "base": {
+     "input": 210947,
+     "cached": 0,
+     "output": 9682,
+     "requests": 32
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k11-draftctx-all"
+  },
+  "k00-ctl-a2.json": {
+   "since": 1795554565.0258682,
+   "bands": {
+    "base": {
+     "input": 26100,
+     "cached": 0,
+     "output": 8847,
+     "requests": 29
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k00-ctl-a2"
+  },
+  "k31-gate-default.json": {
+   "since": 1795554654.5208688,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 8846,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k31-gate-default"
+  },
+  "k32-q8-unroll-off.json": {
+   "since": 1795554735.55319,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 8821,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k32-q8-unroll-off"
+  },
+  "k33-graph0.json": {
+   "since": 1795554815.9914563,
+   "bands": {
+    "base": {
+     "input": 1071,
+     "cached": 0,
+     "output": 8769,
+     "requests": 28
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k33-graph0"
+  },
+  "k34-chunk4096.json": {
+   "since": 1795554898.4386537,
+   "bands": {
+    "base": {
+     "input": 210947,
+     "cached": 0,
+     "output": 8951,
+     "requests": 32
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k34-chunk4096"
+  },
+  "k20-ctl-b2.json": {
+   "since": 1795555059.429649,
+   "bands": {
+    "base": {
+     "input": 210947,
+     "cached": 0,
+     "output": 8952,
+     "requests": 32
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k20-ctl-b2"
+  },
+  "k90-combined.json": {
+   "since": 1795555591.5000315,
+   "bands": {
+    "base": {
+     "input": 1555,
+     "cached": 0,
+     "output": 13439,
+     "requests": 40
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k90-combined"
+  },
+  "k91-combined.json": {
+   "since": 1795555721.8633826,
+   "bands": {
+    "base": {
+     "input": 1555,
+     "cached": 0,
+     "output": 13465,
+     "requests": 40
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k91-combined"
+  },
+  "k92-ctl.json": {
+   "since": 1795555871.3976474,
+   "bands": {
+    "base": {
+     "input": 1470,
+     "cached": 0,
+     "output": 13199,
+     "requests": 37
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k92-ctl"
+  },
+  "k93-ctl.json": {
+   "since": 1795555988.4404633,
+   "bands": {
+    "base": {
+     "input": 1470,
+     "cached": 0,
+     "output": 13257,
+     "requests": 37
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k93-ctl"
+  },
+  "k94-w7f16ctx.json": {
+   "since": 1795556111.2505603,
+   "bands": {
+    "base": {
+     "input": 1470,
+     "cached": 0,
+     "output": 13381,
+     "requests": 37
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k94-w7f16ctx"
+  },
+  "k95-w7f16ctx.json": {
+   "since": 1795556238.7411792,
+   "bands": {
+    "base": {
+     "input": 1470,
+     "cached": 0,
+     "output": 13347,
+     "requests": 37
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "k95-w7f16ctx"
+  },
+  "best-g1.json": {
+   "since": 1795558174.3581939,
+   "bands": {
+    "base": {
+     "input": 482371,
+     "cached": 0,
+     "output": 14800,
+     "requests": 58
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "inkling-2-mini",
+   "quant": "best-g1"
+  }
+ },
+ "prices": {}
+}

@@ -1,0 +1,31 @@
+01:16:49 c1 median 172.31 [248.4, 160.33, 154.87, 184.3, 246.34, 155.27]
+01:16:54 c4 aggregate 364.74
+01:16:55 prefill ~4096 8283.4 tok/s over 3300 tokens
+01:16:58 prefill ~32768 8448.2 tok/s over 25552 tokens
+{
+ "name": "exp-q8-all",
+ "time": "2026-11-25T01:16:31",
+ "ttft_short_ms": 35.9,
+ "c1_decode": 172.31,
+ "c1_all": [
+  248.4,
+  160.33,
+  154.87,
+  184.3,
+  246.34,
+  155.27
+ ],
+ "c4_aggregate": 364.74,
+ "c4_per_stream": [
+  179.47,
+  107.58,
+  92.72,
+  107.57
+ ],
+ "prefill_4096": 8283.4,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8448.2,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

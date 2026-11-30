@@ -1,0 +1,6 @@
+# port 18050
+{"object": "list", "data": [{"id": "inkling-2-mini", "object": "model", "status": {"value": "loaded"}, "meta": {"n_ctx": 262144}, "context_length": 262144, "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}}]}
+# port 18051
+{"object": "list", "data": [{"id": "inkling-2-mini", "object": "model", "status": {"value": "loaded"}, "meta": {"n_ctx": 262144}, "context_length": 262144, "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}}]}
+# port 18052
+{"object": "list", "data": [{"id": "inkling-2-mini", "object": "model", "status": {"value": "loaded"}, "meta": {"n_ctx": 262144}, "context_length": 262144, "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}}]}

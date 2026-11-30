@@ -1,0 +1,25 @@
+# titan user unit for Inkling 2 Mini (vLLM TP2 + DFlash2 k=7 + INT8 draft GEMV + adaptive verification) on 127.0.0.1:8000.
+# Source: dev-host inkjet/df2-opt/titan-inkling-df2.service
+# Rollback to pre-opt DFlash2: cp ~/dev/llm/inkling-2-mini/df2-opt/titan-inkling-df2.service.pre-opt ~/.config/systemd/user/titan-inkling-df2.service && systemctl --user daemon-reload && systemctl --user restart titan-inkling-df2
+[Unit]
+Description=Inkling 2 Mini (vLLM TP2 + DFlash2 k=7 + INT8 draft + adaptive) on 127.0.0.1:8000
+Conflicts=titan-hybrid.service
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+
+[Service]
+Type=simple
+Environment=FOREGROUND=1
+Environment=PORT=8000
+Environment=DFLASH2_DRAFT_QUANT=int8
+Environment=DFLASH2_DRAFT_QUANT_LAYERS=1
+Environment=ADAPTIVE=1
+Environment=INKLING2_VARLEN_CG=1
+ExecStart=/bin/bash %h/dev/llm/inkling-2-mini/df2-opt/serve.sh titan-inkling-df2
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStopSec=180
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,25 @@
+{
+ "label": "ctl-2",
+ "time": "2026-11-26T14:02:56Z",
+ "ok": true,
+ "rows": [
+  {
+   "q": "What is the capital of Australia? Answer with one word.",
+   "want": "canberra",
+   "ok": true,
+   "text": "The user asks: What is the capital of Australia? Answer with one word. Need answer one word. Capital of Australia is Canberra. Need final only one word. Ensure no extra punctuation? One word:Canberra Canberra."
+  },
+  {
+   "q": "What is 17 * 23? Reply with the number only.",
+   "want": "391",
+   "ok": true,
+   "text": "The user wants 17*23. Compute: 17*20=340, 17*3=51, total 391. Need reply with number only. Ensure final only number.391"
+  },
+  {
+   "q": "Repeat this exactly and nothing else: zebra-4417-quartz",
+   "want": "zebra-4417-quartz",
+   "ok": true,
+   "text": "The user asks to repeat exactly \"zebra-4417-quartz\" and nothing else. This is a benign string, likely a token/identifier. Need output exactly that and nothing else. Ensure no extra explanation. Final only thezebra-441 string.7-quartz"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "label": "k34-chunk4096",
+    "prompt_tokens": 25029,
+    "prefill_s": 8.81,
+    "prefill_tok_s": 2841.7,
+    "gen_tokens": 81,
+    "gen_wall_s": 9.52,
+    "decode_tok_s": 114.0,
+    "finish": "stop",
+    "visible_chars": 217
+  },
+  {
+    "label": "k34-chunk4096",
+    "prompt_tokens": 79909,
+    "prefill_s": 31.5,
+    "prefill_tok_s": 2536.6,
+    "gen_tokens": 81,
+    "gen_wall_s": 32.72,
+    "decode_tok_s": 66.7,
+    "finish": "stop",
+    "visible_chars": 217
+  }
+]

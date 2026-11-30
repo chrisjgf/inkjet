@@ -1,0 +1,44 @@
+{
+ "inkling-maya-card": {
+  "url": "http://127.0.0.1:18043/v1",
+  "model": "inkling-2-mini",
+  "thinking_off": {"reasoning_effort": "none", "temperature": 1.0, "top_p": 1.0},
+  "thinking_on": {"temperature": 1.0, "top_p": 1.0},
+  "min_max_tokens": 8192
+ },
+ "inkling-maya-card-r2": {
+  "url": "http://127.0.0.1:18043/v1",
+  "model": "inkling-2-mini",
+  "thinking_off": {"reasoning_effort": "none", "temperature": 1.0, "top_p": 1.0},
+  "thinking_on": {"temperature": 1.0, "top_p": 1.0},
+  "min_max_tokens": 8192
+ },
+ "inkling-df2-card": {
+  "url": "http://127.0.0.1:18043/v1",
+  "model": "inkling-2-mini",
+  "thinking_off": {"reasoning_effort": "none", "temperature": 1.0, "top_p": 1.0},
+  "thinking_on": {"temperature": 1.0, "top_p": 1.0},
+  "min_max_tokens": 8192
+ },
+ "inkling-df2-card-r2": {
+  "url": "http://127.0.0.1:18043/v1",
+  "model": "inkling-2-mini",
+  "thinking_off": {"reasoning_effort": "none", "temperature": 1.0, "top_p": 1.0},
+  "thinking_on": {"temperature": 1.0, "top_p": 1.0},
+  "min_max_tokens": 8192
+ },
+ "inkling-ingine-combo-all": {
+  "url": "http://127.0.0.1:18043/v1",
+  "model": "inkling-2-mini",
+  "thinking_off": {"reasoning_effort": "none", "temperature": 1.0, "top_p": 1.0},
+  "thinking_on": {"temperature": 1.0, "top_p": 1.0},
+  "min_max_tokens": 8192
+ },
+ "inkling-ingine-v2": {
+  "url": "http://127.0.0.1:18043/v1",
+  "model": "inkling-2-mini",
+  "thinking_off": {"reasoning_effort": "none", "temperature": 1.0, "top_p": 1.0},
+  "thinking_on": {"temperature": 1.0, "top_p": 1.0},
+  "min_max_tokens": 8192
+ }
+}

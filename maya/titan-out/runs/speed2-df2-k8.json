@@ -1,0 +1,35 @@
+[
+  {
+    "label": "df2-k8",
+    "prompt_tokens": 3097,
+    "prefill_s": 0.37,
+    "prefill_tok_s": 8363.0,
+    "gen_tokens": 800,
+    "gen_wall_s": 3.24,
+    "decode_tok_s": 279.1,
+    "finish": "length",
+    "visible_chars": 0
+  },
+  {
+    "label": "df2-k8",
+    "prompt_tokens": 25029,
+    "prefill_s": 2.9,
+    "prefill_tok_s": 8623.0,
+    "gen_tokens": 800,
+    "gen_wall_s": 5.33,
+    "decode_tok_s": 328.9,
+    "finish": "length",
+    "visible_chars": 0
+  },
+  {
+    "label": "df2-k8",
+    "prompt_tokens": 79908,
+    "prefill_s": 10.98,
+    "prefill_tok_s": 7275.7,
+    "gen_tokens": 800,
+    "gen_wall_s": 13.7,
+    "decode_tok_s": 294.6,
+    "finish": "length",
+    "visible_chars": 62
+  }
+]

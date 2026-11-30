@@ -1,0 +1,35 @@
+[
+  {
+    "label": "m01-g0-plain",
+    "prompt_tokens": 3097,
+    "prefill_s": 1.39,
+    "prefill_tok_s": 2234.3,
+    "gen_tokens": 281,
+    "gen_wall_s": 4.02,
+    "decode_tok_s": 106.6,
+    "finish": "stop",
+    "visible_chars": 823
+  },
+  {
+    "label": "m01-g0-plain",
+    "prompt_tokens": 25029,
+    "prefill_s": 10.43,
+    "prefill_tok_s": 2400.8,
+    "gen_tokens": 81,
+    "gen_wall_s": 11.28,
+    "decode_tok_s": 94.5,
+    "finish": "stop",
+    "visible_chars": 217
+  },
+  {
+    "label": "m01-g0-plain",
+    "prompt_tokens": 79909,
+    "prefill_s": 36.61,
+    "prefill_tok_s": 2182.8,
+    "gen_tokens": 81,
+    "gen_wall_s": 37.67,
+    "decode_tok_s": 76.0,
+    "finish": "stop",
+    "visible_chars": 217
+  }
+]

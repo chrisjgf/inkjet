@@ -1,0 +1,29 @@
+# titan user unit for Inkling 2 Mini (vLLM TP2 + DFlash2 k=7 + INT8 draft + adaptive + target W8A16 + sm_86 CUDA conv_mix/loop_blend) on 127.0.0.1:8000.
+# Source: dev-host inkjet/ingine-opt/titan-inkling-df2.service
+# Rollback to df2-opt (BF16 target + Triton): cp ~/dev/llm/inkling-2-mini/df2-opt/titan-inkling-df2.service ~/.config/systemd/user/titan-inkling-df2.service && systemctl --user daemon-reload && systemctl --user reset-failed titan-inkling-df2 && systemctl --user restart titan-inkling-df2
+[Unit]
+Description=Inkling 2 Mini (vLLM TP2 + DFlash2 k=7 + target W8A16 + sm_86 CUDA fuse) on 127.0.0.1:8000
+Conflicts=titan-hybrid.service
+StartLimitIntervalSec=1800
+StartLimitBurst=3
+
+[Service]
+Type=simple
+Environment=FOREGROUND=1
+Environment=PORT=8000
+Environment=DFLASH2_DRAFT_QUANT=int8
+Environment=DFLASH2_DRAFT_QUANT_LAYERS=1
+Environment=ADAPTIVE=1
+Environment=INKLING2_VARLEN_CG=1
+Environment=INKLING2_TARGET_QUANT=int8
+Environment=INKLING2_TARGET_QUANT_LM_HEAD=1
+Environment=INKLING2_SM86_CUDA_FUSE=1
+Environment=INKLING2_SM86_CUDA_BLEND=1
+ExecStart=/bin/bash %h/dev/llm/inkling-2-mini/ingine-opt/serve.sh titan-inkling-df2
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStopSec=180
+
+[Install]
+WantedBy=default.target

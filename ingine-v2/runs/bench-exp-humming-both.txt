@@ -1,0 +1,31 @@
+09:50:50 c1 median 213.12 [227.79, 212.34, 180.58, 213.91, 241.17, 196.7]
+09:50:55 c4 aggregate 476.67
+09:50:55 prefill ~4096 9395.3 tok/s over 3300 tokens
+09:50:58 prefill ~32768 9050.6 tok/s over 25552 tokens
+{
+ "name": "exp-humming-both",
+ "time": "2026-11-27T09:50:35",
+ "ttft_short_ms": 32.7,
+ "c1_decode": 213.12,
+ "c1_all": [
+  227.79,
+  212.34,
+  180.58,
+  213.91,
+  241.17,
+  196.7
+ ],
+ "c4_aggregate": 476.67,
+ "c4_per_stream": [
+  146.89,
+  128.56,
+  120.79,
+  130.29
+ ],
+ "prefill_4096": 9395.3,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 9050.6,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

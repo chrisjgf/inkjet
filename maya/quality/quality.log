@@ -1,0 +1,35 @@
+### gsm8k 22:22
+  gsm8k 140/200 (58s)
+  gsm8k 160/200 (64s)
+  gsm8k 180/200 (71s)
+  gsm8k 200/200 (86s)
+{"n": 200, "truncated": 0, "errors": 0, "mean_completion_tokens": 390, "accuracy": 0.955}
+### mmlu_pro 22:23
+  mmlu_pro 80/140 (121s)
+  mmlu_pro 100/140 (161s)
+  mmlu_pro 120/140 (184s)
+  mmlu_pro 140/140 (219s)
+{"n": 140, "truncated": 2, "errors": 0, "mean_completion_tokens": 1061, "accuracy": 0.75}
+### ifeval 22:27
+  ifeval 140/200 (235s)
+  ifeval 160/200 (269s)
+  ifeval 180/200 (316s)
+  ifeval 200/200 (356s)
+{"n": 200, "truncated": 2, "errors": 0, "mean_completion_tokens": 1091, "prompt_level_strict_acc": 0.895, "prompt_level_loose_acc": 0.905, "inst_level_strict_acc": 0.9194630872483222}
+### humaneval 22:33
+  humaneval 100/164 (79s)
+  humaneval 120/164 (95s)
+  humaneval 140/164 (121s)
+  humaneval 160/164 (146s)
+{"n": 164, "truncated": 1, "errors": 0, "mean_completion_tokens": 834, "pass@1": 0.9634146341463414}
+### math500 22:36
+  math500 20/60 (12s)
+  math500 40/60 (40s)
+  math500 60/60 (123s)
+{"n": 60, "truncated": 1, "errors": 0, "mean_completion_tokens": 1167, "accuracy": 0.9833333333333333}
+### mmlu_pro r2 23:31
+  mmlu_pro 80/140 (137s)
+  mmlu_pro 100/140 (175s)
+  mmlu_pro 120/140 (221s)
+  mmlu_pro 140/140 (248s)
+{"n": 140, "truncated": 4, "errors": 0, "mean_completion_tokens": 1203, "accuracy": 0.6928571428571428}

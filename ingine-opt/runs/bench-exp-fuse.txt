@@ -1,0 +1,31 @@
+13:49:30 c1 median 204.83 [277.62, 207.39, 160.09, 202.28, 232.33, 175.55]
+13:49:34 c4 aggregate 421.71
+13:49:35 prefill ~4096 8396.9 tok/s over 3300 tokens
+13:49:38 prefill ~32768 8595.5 tok/s over 25552 tokens
+{
+ "name": "exp-fuse",
+ "time": "2026-11-26T13:49:14",
+ "ttft_short_ms": 36.9,
+ "c1_decode": 204.83,
+ "c1_all": [
+  277.62,
+  207.39,
+  160.09,
+  202.28,
+  232.33,
+  175.55
+ ],
+ "c4_aggregate": 421.71,
+ "c4_per_stream": [
+  204.64,
+  123.0,
+  107.45,
+  122.99
+ ],
+ "prefill_4096": 8396.9,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8595.5,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

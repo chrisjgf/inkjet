@@ -1,0 +1,31 @@
+09:53:50 c1 median 204.45 [298.68, 205.21, 191.63, 203.7, 276.76, 196.0]
+09:53:55 c4 aggregate 445.86
+09:53:55 prefill ~4096 8962.8 tok/s over 3300 tokens
+09:53:58 prefill ~32768 8618.5 tok/s over 25552 tokens
+{
+ "name": "exp-df2-opt",
+ "time": "2026-11-27T09:53:36",
+ "ttft_short_ms": 34.0,
+ "c1_decode": 204.45,
+ "c1_all": [
+  298.68,
+  205.21,
+  191.63,
+  203.7,
+  276.76,
+  196.0
+ ],
+ "c4_aggregate": 445.86,
+ "c4_per_stream": [
+  170.44,
+  133.96,
+  112.89,
+  133.42
+ ],
+ "prefill_4096": 8962.8,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8618.5,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

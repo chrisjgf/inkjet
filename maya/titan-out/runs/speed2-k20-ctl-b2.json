@@ -1,0 +1,24 @@
+[
+  {
+    "label": "k20-ctl-b2",
+    "prompt_tokens": 25029,
+    "prefill_s": 10.27,
+    "prefill_tok_s": 2436.5,
+    "gen_tokens": 81,
+    "gen_wall_s": 10.97,
+    "decode_tok_s": 115.5,
+    "finish": "stop",
+    "visible_chars": 217
+  },
+  {
+    "label": "k20-ctl-b2",
+    "prompt_tokens": 79909,
+    "prefill_s": 36.29,
+    "prefill_tok_s": 2201.8,
+    "gen_tokens": 81,
+    "gen_wall_s": 37.56,
+    "decode_tok_s": 63.9,
+    "finish": "stop",
+    "visible_chars": 217
+  }
+]

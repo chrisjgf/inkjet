@@ -1,0 +1,35 @@
+[
+  {
+    "label": "m03-tp",
+    "prompt_tokens": 3096,
+    "prefill_s": 1.22,
+    "prefill_tok_s": 2543.5,
+    "gen_tokens": 93,
+    "gen_wall_s": 2.82,
+    "decode_tok_s": 58.0,
+    "finish": "stop",
+    "visible_chars": 271
+  },
+  {
+    "label": "m03-tp",
+    "prompt_tokens": 25029,
+    "prefill_s": 9.23,
+    "prefill_tok_s": 2712.9,
+    "gen_tokens": 76,
+    "gen_wall_s": 10.81,
+    "decode_tok_s": 48.0,
+    "finish": "stop",
+    "visible_chars": 206
+  },
+  {
+    "label": "m03-tp",
+    "prompt_tokens": 79909,
+    "prefill_s": 32.95,
+    "prefill_tok_s": 2425.3,
+    "gen_tokens": 81,
+    "gen_wall_s": 35.3,
+    "decode_tok_s": 34.4,
+    "finish": "stop",
+    "visible_chars": 217
+  }
+]

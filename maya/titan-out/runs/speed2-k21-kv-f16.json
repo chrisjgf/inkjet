@@ -1,0 +1,24 @@
+[
+  {
+    "label": "k21-kv-f16",
+    "prompt_tokens": 25029,
+    "prefill_s": 10.19,
+    "prefill_tok_s": 2457.2,
+    "gen_tokens": 88,
+    "gen_wall_s": 11.13,
+    "decode_tok_s": 93.4,
+    "finish": "stop",
+    "visible_chars": 260
+  },
+  {
+    "label": "k21-kv-f16",
+    "prompt_tokens": 79909,
+    "prefill_s": 35.41,
+    "prefill_tok_s": 2256.8,
+    "gen_tokens": 520,
+    "gen_wall_s": 40.84,
+    "decode_tok_s": 95.8,
+    "finish": "stop",
+    "visible_chars": 1802
+  }
+]

@@ -1,0 +1,123 @@
+--- /home/user/dev/llm/inkling-2-mini/df2-opt/patches/qwen3_dflash2.py.before_q8	2026-11-25 01:03:17.232891365 +0000
++++ /home/user/dev/llm/inkling-2-mini/vllm-venv-df2-opt/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_dflash2.py	2026-11-25 01:10:49.116885749 +0000
+@@ -8,8 +8,19 @@
+ from vllm.compilation.backends import set_model_tag
+ from vllm.compilation.decorators import support_torch_compile
+ from vllm.config import CacheConfig, VllmConfig
+-from vllm.model_executor.layers.linear import ReplicatedLinear
+-from vllm.model_executor.layers.logits_processor import LogitsProcessor
++from vllm.distributed import tensor_model_parallel_all_gather
++from vllm.model_executor.layers.linear import (
++    LinearBase,
++    ReplicatedLinear,
++    UnquantizedLinearMethod,
++)
++from vllm.model_executor.layers.logits_processor import LogitsProcessor, _topk
++from vllm.model_executor.models.dflash2_gemv_q8 import (
++    MAX_M as Q8_MAX_M,
++    draft_quant_layers_enabled,
++    draft_quant_mode,
++    quantize_rows,
++)
+ from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
+ from vllm.platforms import current_platform
+ from vllm.triton_utils import tl, triton
+@@ -600,6 +611,41 @@
+                 act_fn = layer.mlp.act_fn
+                 act_fn._forward_method = act_fn.forward_native
+ 
++    def _init_draft_q8(self) -> None:
++        self._lm_head_q8: tuple[torch.Tensor, torch.Tensor] | None = None
++        mode = draft_quant_mode()
++        if mode is None:
++            return
++        # Separate 8-bit copy of the shared target lm_head (never mutate target).
++        if (
++            self.lm_head is not None
++            and hasattr(self.lm_head, "weight")
++            and self.lm_head.weight.dtype == torch.bfloat16
++        ):
++            self._lm_head_q8 = quantize_rows(self.lm_head.weight, mode)
++        if draft_quant_layers_enabled():
++            targets: list[nn.Module] = []
++            for layer in self.model.layers:
++                targets.extend([
++                    layer.self_attn.qkv_proj,
++                    layer.self_attn.o_proj,
++                    layer.mlp.gate_up_proj,
++                    layer.mlp.down_proj,
++                ])
++            if getattr(self.model, "fc", None) is not None:
++                targets.append(self.model.fc)
++            for mod in targets:
++                if (
++                    isinstance(mod, LinearBase)
++                    and isinstance(mod.quant_method, UnquantizedLinearMethod)
++                    and hasattr(mod, "weight")
++                    and mod.weight.dtype == torch.bfloat16
++                ):
++                    q, scale = quantize_rows(mod.weight, mode)
++                    mod.register_buffer("_dflash2_q8_w", q, persistent=False)
++                    mod.register_buffer("_dflash2_q8_s", scale, persistent=False)
++                    mod.quant_method = _Q8DraftLinearMethod(mod.quant_method)
++
+     def attach_target(self, target_model: nn.Module) -> None:
+         """Embed draft inputs the way the target embeds its own: Inkling2
+         normalizes its token embeddings (embed_norm), and its DFlash2 draft is
+@@ -615,12 +661,55 @@
+             embed_norm, nn.Module
+         ):
+             self.model.target_embed_norm = embed_norm
++        self._init_draft_q8()
+ 
+     def compute_candidates(
+         self, hidden_states: torch.Tensor
+     ) -> tuple[torch.Tensor, torch.Tensor]:
++        k = self.model.candidate_selector.top_k
++        q8 = getattr(self, "_lm_head_q8", None)
++        if (
++            q8 is not None
++            and hidden_states.is_cuda
++            and hidden_states.dtype == torch.bfloat16
++            and 0 < hidden_states.shape[0] <= Q8_MAX_M
++        ):
++            lp = self.candidate_logits_processor
++            lm_head = self.lm_head
++            logits = torch.ops.vllm.dflash2_linear_q8(
++                hidden_states, lm_head.weight, q8[0], q8[1], None
++            )
++            lp._mask_outside_vocab(logits, lm_head)
++            values, ids = _topk(logits, k)
++            ids = ids.to(torch.int64) + lm_head.shard_indices.org_vocab_start_index
++            if lm_head.tp_size > 1:
++                values = tensor_model_parallel_all_gather(values, dim=-1)
++                ids = tensor_model_parallel_all_gather(ids, dim=-1)
++                values, selected = _topk(values, k)
++                ids = ids.gather(-1, selected)
++            values = values.float()
++            if lp.scale != 1.0:
++                values = values * lp.scale
++            if lp.soft_cap is not None:
++                values = torch.tanh(values / lp.soft_cap) * lp.soft_cap
++            return ids, values
+         return self.candidate_logits_processor.get_top_k_tokens(
+-            self.lm_head, hidden_states, self.model.candidate_selector.top_k
++            self.lm_head, hidden_states, k
++        )
++
++
++class _Q8DraftLinearMethod(UnquantizedLinearMethod):
++    def __init__(self, inner: UnquantizedLinearMethod) -> None:
++        self._gemm_impl = inner._gemm_impl
++
++    def apply(
++        self,
++        layer: torch.nn.Module,
++        x: torch.Tensor,
++        bias: torch.Tensor | None = None,
++    ) -> torch.Tensor:
++        return torch.ops.vllm.dflash2_linear_q8(
++            x, layer.weight, layer._dflash2_q8_w, layer._dflash2_q8_s, bias
+         )
+ 
+ 

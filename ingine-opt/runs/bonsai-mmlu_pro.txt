@@ -1,0 +1,8 @@
+  mmlu_pro 20/140 (15s)
+  mmlu_pro 40/140 (32s)
+  mmlu_pro 60/140 (63s)
+  mmlu_pro 80/140 (97s)
+  mmlu_pro 100/140 (137s)
+  mmlu_pro 120/140 (162s)
+  mmlu_pro 140/140 (197s)
+{"n": 140, "truncated": 1, "errors": 0, "mean_completion_tokens": 1011, "accuracy": 0.7071428571428572}

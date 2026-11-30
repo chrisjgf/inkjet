@@ -1,0 +1,1 @@
+SETS exp-combo-v2-b12k: code 260.08 prose 208.94 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)

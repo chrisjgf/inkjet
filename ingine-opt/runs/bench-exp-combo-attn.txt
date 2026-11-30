@@ -1,0 +1,31 @@
+13:58:36 c1 median 210.5 [295.49, 209.04, 164.67, 211.96, 227.53, 184.08]
+13:58:41 c4 aggregate 446.51
+13:58:41 prefill ~4096 8386.0 tok/s over 3300 tokens
+13:58:44 prefill ~32768 8608.0 tok/s over 25552 tokens
+{
+ "name": "exp-combo-attn",
+ "time": "2026-11-26T13:58:21",
+ "ttft_short_ms": 34.2,
+ "c1_decode": 210.5,
+ "c1_all": [
+  295.49,
+  209.04,
+  164.67,
+  211.96,
+  227.53,
+  184.08
+ ],
+ "c4_aggregate": 446.51,
+ "c4_per_stream": [
+  166.81,
+  132.59,
+  113.1,
+  128.61
+ ],
+ "prefill_4096": 8386.0,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8608.0,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

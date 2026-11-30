@@ -1,0 +1,4 @@
+  math500 20/60 (11s)
+  math500 40/60 (35s)
+  math500 60/60 (103s)
+{"n": 60, "truncated": 1, "errors": 0, "mean_completion_tokens": 1098, "accuracy": 0.9833333333333333}

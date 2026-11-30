@@ -1,0 +1,25 @@
+14:18:53 c1 median 216.12 [308.88, 208.98, 196.22, 223.25, 295.13, 200.16]
+14:19:13 long {'prompt_tokens': 125006, 'ttft_s': 19.7, 'prefill': 6358.6, 'decode': 248.45, 'retrieval': '3/3'}
+{
+ "name": "qual-v2-needle",
+ "time": "2026-11-27T14:18:39",
+ "ttft_short_ms": 34.2,
+ "c1_decode": 216.12,
+ "c1_all": [
+  308.88,
+  208.98,
+  196.22,
+  223.25,
+  295.13,
+  200.16
+ ],
+ "long": {
+  "prompt_tokens": 125006,
+  "ttft_s": 19.7,
+  "prefill": 6358.6,
+  "decode": 248.45,
+  "retrieval": "3/3"
+ },
+ "ok": true,
+ "flags": []
+}

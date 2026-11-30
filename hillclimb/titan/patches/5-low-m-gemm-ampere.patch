@@ -1,0 +1,36 @@
+--- a/vllm/models/inkling2/nvidia/ops/ll_gemm_sm120.py
++++ b/vllm/models/inkling2/nvidia/ops/ll_gemm_sm120.py
+@@ -14,6 +14,8 @@
+ from vllm.utils.torch_utils import current_stream
+ 
+ MAX_M = 16
++import os as _os
++_TITAN_LL = _os.environ.get("TITAN_LL_GEMM", "0") == "1"  # titan: opt-in Ampere low-M GEMM
+ _MP = 16
+ _MAX_TILES = 4096
+ 
+@@ -176,7 +178,7 @@
+     """Split K into about one wave of programs when that gives at least 3
+     splits, preferring 16-column tiles; otherwise one 32-column tile over all
+     of K."""
+-    num_sms = num_compute_units()
++    num_sms = num_compute_units() * int(_os.environ.get("TITAN_LL_WAVES", "1"))  # titan: tile waves
+     bk = min(128, max(16, triton.next_power_of_2(k)))
+     k_tiles = triton.cdiv(k, bk)
+     for bn in (16, 32):
+@@ -252,7 +254,7 @@
+         and x_q.shape == x_k.shape == x_v.shape
+         and x_q.dtype == x_k.dtype == x_v.dtype == w.dtype == torch.bfloat16
+         and x_q.stride(1) == x_k.stride(1) == x_v.stride(1) == w.stride(1) == 1
+-        and current_platform.is_device_capability_family(120)
++        and (current_platform.is_device_capability_family(120) or (_TITAN_LL and not current_platform.has_device_capability(90)))
+     )
+ 
+ 
+@@ -358,5 +360,5 @@
+                 and bias.stride(0) == 1
+             )
+         )
+-        and current_platform.is_device_capability_family(120)
++        and (current_platform.is_device_capability_family(120) or (_TITAN_LL and not current_platform.has_device_capability(90)))
+     )

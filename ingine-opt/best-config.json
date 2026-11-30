@@ -1,0 +1,58 @@
+{
+  "name": "exp-combo-all",
+  "venv": "/home/user/dev/llm/inkling-2-mini/vllm-venv-ingine-opt",
+  "script": "/home/user/dev/llm/inkling-2-mini/ingine-opt/serve.sh",
+  "systemd_unit": "/home/user/.config/systemd/user/titan-inkling-df2.service",
+  "rollback_unit": "/home/user/dev/llm/inkling-2-mini/df2-opt/titan-inkling-df2.service",
+  "env": {
+    "FOREGROUND": "1",
+    "PORT": "8000",
+    "TITAN_LL_GEMM": "1",
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "DFLASH2_DRAFT_QUANT": "int8",
+    "DFLASH2_DRAFT_QUANT_LAYERS": "1",
+    "ADAPTIVE": "1",
+    "INKLING2_VARLEN_CG": "1",
+    "INKLING2_TARGET_QUANT": "int8",
+    "INKLING2_TARGET_QUANT_LM_HEAD": "1",
+    "INKLING2_TARGET_QUANT_CTRL": "0",
+    "INKLING2_TARGET_QUANT_MAX_M": "32",
+    "INKLING2_TARGET_QUANT_EVICT": "1",
+    "INKLING2_SM86_CUDA_FUSE": "1",
+    "INKLING2_SM86_CUDA_BLEND": "1"
+  },
+  "speculative_config": {
+    "method": "dflash",
+    "model": "/home/user/dev/llm/inkling-2-mini/hf/Inkling-2-Mini-DFlash2",
+    "num_speculative_tokens": 7,
+    "enable_adaptive_verification": true
+  },
+  "measured_2026_11_26": {
+    "c1_raw_step_ms": 11.14,
+    "baseline_c1_raw_step_ms": 12.40,
+    "c1_raw_step_speedup_pct": 11.3,
+    "step_greedy_tok_s": 219.40,
+    "sets_code_tok_s": 243.75,
+    "sets_prose_tok_s": 193.54,
+    "bench_c1_tok_s": 209.67,
+    "bench_c4_agg_tok_s": 444.74,
+    "prefill_4k_tok_s": 8421.3,
+    "prefill_32k_tok_s": 8613.9,
+    "ttft_short_ms": 34.4,
+    "needle_125k": [
+      {"retrieval": "3/3", "ttft_s": 18.9, "prefill_tok_s": 6606.0, "decode_tok_s": 245.35},
+      {"retrieval": "3/3", "ttft_s": 19.1, "prefill_tok_s": 6540.3, "decode_tok_s": 213.18}
+    ],
+    "bonsai_quality": {
+      "gsm8k": 0.96,
+      "mmlu_pro": 0.7071,
+      "ifeval_strict": 0.91,
+      "ifeval_loose": 0.925,
+      "humaneval": 0.9695,
+      "math500": 0.9833
+    },
+    "vram_gib_per_card": 43.8,
+    "kv_cache_tokens": 386722
+  }
+}

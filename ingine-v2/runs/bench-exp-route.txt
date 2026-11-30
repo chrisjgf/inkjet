@@ -1,0 +1,31 @@
+09:44:49 c1 median 206.91 [275.51, 194.1, 191.15, 215.22, 231.94, 198.6]
+09:44:54 c4 aggregate 375.0
+09:44:54 prefill ~4096 8969.1 tok/s over 3300 tokens
+09:44:57 prefill ~32768 8627.5 tok/s over 25552 tokens
+{
+ "name": "exp-route",
+ "time": "2026-11-27T09:44:34",
+ "ttft_short_ms": 33.1,
+ "c1_decode": 206.91,
+ "c1_all": [
+  275.51,
+  194.1,
+  191.15,
+  215.22,
+  231.94,
+  198.6
+ ],
+ "c4_aggregate": 375.0,
+ "c4_per_stream": [
+  124.88,
+  135.77,
+  120.58,
+  132.04
+ ],
+ "prefill_4096": 8969.1,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8627.5,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

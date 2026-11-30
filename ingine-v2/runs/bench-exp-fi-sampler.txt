@@ -1,0 +1,31 @@
+09:57:33 c1 median 208.25 [316.16, 202.47, 179.59, 214.02, 247.68, 193.64]
+09:57:38 c4 aggregate 420.16
+09:57:38 prefill ~4096 8917.2 tok/s over 3300 tokens
+09:57:41 prefill ~32768 8617.4 tok/s over 25552 tokens
+{
+ "name": "exp-fi-sampler",
+ "time": "2026-11-27T09:57:18",
+ "ttft_short_ms": 33.4,
+ "c1_decode": 208.25,
+ "c1_all": [
+  316.16,
+  202.47,
+  179.59,
+  214.02,
+  247.68,
+  193.64
+ ],
+ "c4_aggregate": 420.16,
+ "c4_per_stream": [
+  170.68,
+  127.24,
+  107.04,
+  134.85
+ ],
+ "prefill_4096": 8917.2,
+ "prefill_4096_tokens": 3300,
+ "prefill_32768": 8617.4,
+ "prefill_32768_tokens": 25552,
+ "ok": true,
+ "flags": []
+}

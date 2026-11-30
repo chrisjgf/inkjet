@@ -1,0 +1,62 @@
+{
+ "base": "http://127.0.0.1:8011",
+ "max_tokens": 256,
+ "rows": [
+  {
+   "prompt": "Write a Python function to compute the nth Fibonacci number iteratively with type hints.",
+   "content": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the nth Fibonacci number iteratively.\n\n    Uses the convention F(0) = 0 and F(1) = 1.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n <= 1:\n        return n\n\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```",
+   "reasoning": "The user asks for a Python function to compute nth Fibonacci number iteratively with type hints. This is benign coding. Need provide code. Need ensure correctness: Fibonacci convention. Provide iterative function with type hints, maybe handle n<0. Mention n=0 returns 0, n=1 returns 1. Use int. Could include docstring. No need for more tools. Final concise with code block.",
+   "finish_reason": "stop",
+   "completion_tokens": 226
+  },
+  {
+   "prompt": "Write a bash one-liner to find the 5 largest files under /var/log.",
+   "content": "",
+   "reasoning": "The user asks for a bash one-liner to find the 5 largest files under /var/log. This is benign system administration. Need provide command. Need consider permissions: /var/log may require root; mention may need sudo. One-liner: find /var/log -type f -printf '%s %p\\n' | sort -nr | head -n 5 | awk '{printf \"%10d  %s\\n\", $1, substr($0, index($0,$2))}' maybe complex. Simpler: du -ah /var/log | sort -rh | head -n 5. But du -a includes directories and counts nested sizes, not individual files; largest files under /var/log: find -type f -exec du -h {} + | sort -rh | head. One-liner: find /var/log -type f -print0 | xargs -0 du -h | sort -rh | head -n 5. This lists file sizes and paths. Or ls -S /var/log/* | head not recursive. Need under /var/log recursive. Use find with -printf for size then sort.",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "What is 17 * 23 + 41? Show brief steps and give the final integer.",
+   "content": "17 \u00d7 23 = 391  \n391 + 41 = 432  \n\nFinal integer: 432",
+   "reasoning": "The user wants a calculation: 17 * 23 + 41.\n17*23 = 17*20 + 17*3 = 340 + 51 = 391.\n391 + 41 = 432.\nNeed show brief steps and final integer. Ensure no extra. Final concise.",
+   "finish_reason": "stop",
+   "completion_tokens": 93
+  },
+  {
+   "prompt": "Explain in three sentences why TCP uses a three-way handshake.",
+   "content": "TCP uses a three-way handshake to confirm that both endpoints are reachable and willing to communicate before data is sent. It also synchronizes initial sequence numbers so bytes can be reliably ordered and reassembled. This prevents stale or duplicate connection attempts from being mistaken for a fresh, valid connection.",
+   "reasoning": "The user asks for three sentences explaining why TCP uses a three-way handshake. Need answer concise. Need ensure exactly three sentences. Content: establishes reliable connection, synchronizes sequence numbers, confirms both sides ready and prevents stale duplicate connections. Need be accurate: TCP handshake: SYN, SYN-ACK, ACK. It ensures both endpoints are alive and agree on initial sequence numbers, and prevents old duplicate SYNs from causing confusion. Three sentences. No extra. Ensure no more than three sentences. Final only.",
+   "finish_reason": "stop",
+   "completion_tokens": 179
+  },
+  {
+   "prompt": "Write a SQL query returning the top 3 customers by total order amount from tables customers(id, name) and orders(id, customer_id, amount).",
+   "content": "```sql\nSELECT c.id, c.name, SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC\nLIMIT 3;\n```\n\nFor SQL Server, use `TOP 3` instead of `LIMIT 3`:\n\n```sql\nSELECT TOP 3 c.id, c.name, SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC;\n```",
+   "reasoning": "The user asks for a SQL query returning top 3 customers by total order amount from customers and orders. This is benign data query. Need provide query. Need consider ties? Provide standard query with GROUP BY, ORDER BY SUM(amount) DESC, LIMIT 3. Mention join. Could include alias. Ensure SQL dialect-neutral; LIMIT works in MySQL/Postgres/SQLite, SQL Server uses TOP. Maybe give both? User asked singular. Provide concise. No safety issue. Final only.",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "Write a Rust function that reverses words in a string slice without extra regex dependencies.",
+   "content": "",
+   "reasoning": "The user asks for a Rust function that reverses words in a string slice without extra regex dependencies. Need provide code. Need think through implementation.\n\nWe need answer likely with function signature: fn reverse_words(s: &str) -> String maybe or &str? Reversing words in a string slice: e.g. \"hello world\" -> \"world hello\". Without regex. Need handle whitespace. Could implement by splitting_whitespace and collecting reversed. That uses std only. But \"without extra regex dependencies\" means std is fine. Need maybe avoid allocation? Could return String. Provide code and example.\n\nNeed ensure correctness: use s.split_whitespace().collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join(\" \") or collect::<Vec<_>>().into_iter().rev().collect::<Vec<_>>().join(\" \"). Simpler: let mut words: Vec<&str> = s.split_whitespace().collect(); words.reverse(); words.join(\" \"). This normalizes whitespace (collapses runs)",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "List the planets of the solar system in order from the Sun, numbered 1 to 8.",
+   "content": "1. Mercury  \n2. Venus  \n3. Earth  \n4. Mars  \n5. Jupiter  \n6. Saturn  \n7. Uranus  \n8. Neptune",
+   "reasoning": "The user asks for the planets of the solar system in order from the Sun, numbered 1 to 8. This is a factual astronomy question. Need answer concise. Ensure order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Note Pluto not included (dwarf planet). Provide numbered list. No need for extra detail. Final only.",
+   "finish_reason": "stop",
+   "completion_tokens": 123
+  },
+  {
+   "prompt": "Write a short haiku about autumn rain on stone steps.",
+   "content": "",
+   "reasoning": "The user wants a short haiku about autumn rain on stone steps. Need produce final only. Need ensure haiku form: 5-7-5 syllables ideally, three lines. Topic autumn rain on stone steps. Compose carefully.\n\nLine1 5 syllables: \"Autumn rain\" = Au-tumn (2? Au-tumn = 2? Actually autumn often 2 syllables: au-tumn) + rain = 3? Let's count: Au(1)-tumn(2) rain(3). Need 5. \"Soft autumn rain\" = Soft1 au2-tumn3 rain4? 4. \"Gentle autumn rain\" = Gen1-tle2 au3-tumn4 rain5. Good line1 5.\nLine2 7: \"on stone steps\" = on1 stone2 steps3 only 3. Need 7: \"on the old stone steps\" = on1 the2 old3 stone4 steps5. Need 7: \"on the old worn stone steps\" = on1 the2 old3 worn4 stone5 steps6. Add \"slowly\"?",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  }
+ ]
+}

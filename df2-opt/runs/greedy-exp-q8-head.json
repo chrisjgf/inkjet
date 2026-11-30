@@ -1,0 +1,65 @@
+{
+ "base": "http://127.0.0.1:8011",
+ "max_tokens": 256,
+ "rows": [
+  {
+   "prompt": "Write a Python function to compute the nth Fibonacci number iteratively with type hints.",
+   "content": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Return the nth Fibonacci number iteratively.\n\n    Uses the convention F(0) = 0 and F(1) = 1.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a",
+   "reasoning": "The user asks for a Python function to compute nth Fibonacci number iteratively with type hints. This is benign coding. Need provide code. Need ensure correctness: Fibonacci convention. Provide iterative O(n), type hints. Mention n>=0. Could include docstring. Need final only. No need more tools. Compose concise answer with code block.\n\nConsider edge cases: n=0 -> 0, n=1 -> 1. Use int. Type hints: def fibonacci(n: int) -> int:. Validate n >=0 else ValueError. Iterative loop.\n\nNeed maybe mention if using 1-indexed variant adjust. Keep concise.",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "Write a bash one-liner to find the 5 largest files under /var/log.",
+   "content": "",
+   "reasoning": "The user asks for a bash one-liner to find the 5 largest files under /var/log. This is benign system administration. Need provide command. Need consider permissions: /var/log may require root; mention may need sudo. One-liner: find /var/log -type f -printf '%s %p\\n' | sort -nr | head -n 5 | awk '{printf \"%10d  %s\\n\", $1, substr($0, index($0,$2))}' maybe complex. Simpler: find /var/log -type f -exec du -h {} + | sort -rh | head -n 5. But du -h with many files can be slow and includes directories? -type f only files. du -h prints human-readable sizes and path. sort -rh sorts human sizes. head 5. That's a valid one-liner. Alternatively ls -S: ls -lS /var/log/* | head -n 5 only top-level not recursive. Need under /var/log recursive. Use find.\n\nNeed answer concise. Mention if permission denied run with sudo",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "What is 17 * 23 + 41? Show brief steps and give the final integer.",
+   "content": "17 \u00d7 23 = 391  \n391 + 41 = 432  \n\nFinal integer: 432",
+   "reasoning": "The user wants a calculation: 17 * 23 + 41. Compute: 17*23 = 17*20 + 17*3 = 340 + 51 = 391. Add 41 = 432. Need show brief steps and final integer. Ensure no hidden trick. Final concise.",
+   "finish_reason": "stop",
+   "completion_tokens": 93
+  },
+  {
+   "prompt": "Explain in three sentences why TCP uses a three-way handshake.",
+   "content": "TCP uses a three-way handshake to establish a reliable, ordered connection between two endpoints. It lets each side confirm that the other is reachable and ready, and exchange initial sequence numbers so data can be tracked",
+   "reasoning": "The user asks for three sentences explaining why TCP uses a three-way handshake. Need answer concise. Need ensure exactly three sentences. Content: establishes reliable connection, synchronizes sequence numbers, confirms both sides ready and prevents stale/duplicate connections. Need be accurate: TCP handshake: SYN, SYN-ACK, ACK. It ensures both endpoints are alive, agree on initial sequence numbers, and avoid old duplicate SYNs causing confusion. Three sentences only. No extra. Ensure no semicolons? Fine.\n\nDraft:\n\"TCP uses a three-way handshake to establish a reliable, ordered connection between two endpoints. It lets each side confirm that the other is reachable and ready, and exchange initial sequence numbers so data can be tracked and reassembled correctly. This also helps reject stale or duplicate connection attempts before data is sent.\"\nCount sentences: 1 TCP uses..., 2 It lets..., 3 This also... Exactly three. Good.",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "Write a SQL query returning the top 3 customers by total order amount from tables customers(id, name) and orders(id, customer_id, amount).",
+   "content": "```sql\nSELECT c.id, c.name, SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC\nLIMIT 3;\n```\n\nFor SQL Server, use `TOP 3` instead of `LIMIT 3`:\n\n```sql\nSELECT TOP 3 c.id, c.name, SUM(o.amount) AS total_amount\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY total_amount DESC",
+   "reasoning": "The user asks for a SQL query returning top 3 customers by total order amount from customers and orders. This is benign data query. Need provide query. Need consider ties? Provide standard query with GROUP BY, ORDER BY SUM(amount) DESC, LIMIT 3. Mention join. Could include alias. Ensure SQL dialect-neutral; LIMIT works in MySQL/Postgres/SQLite, SQL Server uses TOP. Maybe mention alternative for SQL Server. Need final concise. No need to expose thinking. Provide code block.",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "Write a Rust function that reverses words in a string slice without extra regex dependencies.",
+   "content": "",
+   "reasoning": "The user asks for a Rust function that reverses words in a string slice without extra regex dependencies. Need provide code. Need think through implementation.\n\nWe need answer likely with function signature: fn reverse_words(s: &str) -> String maybe or &str? Reversing words in a string slice: e.g. \"hello world\" -> \"world hello\". Without regex. Need handle whitespace. Could implement by splitting_whitespace and collecting reversed. That uses std only. But \"without extra regex dependencies\" means std is fine. Need maybe avoid allocation? Could return String. Provide code and example.\n\nNeed ensure correctness: split_whitespace handles Unicode whitespace, trims leading/trailing, collapses internal runs. If want preserve punctuation? Not specified. Provide simple version. Maybe also provide in-place? Rust string slice immutable, cannot mutate. Return String.\n\nNeed mention if you want to preserve exact spacing, use split_inclusive or manual. Keep concise.\n\nNeed final only. Include code block. Ensure no extra regex. Could include tests.\n\nLet's craft: \npub fn reverse_words(s: &str) -> String {\n    let mut words:",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  },
+  {
+   "prompt": "List the planets of the solar system in order from the Sun, numbered 1 to 8.",
+   "content": "1. Mercury  \n2. Venus  \n3. Earth  \n4. Mars  \n5. Jupiter  \n6. Saturn  \n7. Uranus  \n8. Neptune",
+   "reasoning": "The user asks for the planets of the solar system in order from the Sun, numbered 1 to 8. This is a factual astronomy question. Need answer concise. Ensure order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Note Pluto not included (dwarf planet). Provide numbered list. No need for extra detail. Final only.",
+   "finish_reason": "stop",
+   "completion_tokens": 123
+  },
+  {
+   "prompt": "Write a short haiku about autumn rain on stone steps.",
+   "content": "",
+   "reasoning": "The user wants a short haiku about autumn rain on stone steps. Need produce final only. Need ensure haiku form: 5-7-5 syllables ideally, three lines. Topic autumn rain on stone steps. Let's craft.\n\nNeed count syllables carefully.\nLine1: \"Autumn rain\" = Au-tumn (2? Au-tumn = 2? \"Autumn\" often 2 syllables: au-tumn) + rain 1 = 3. Need 5.\nTry: \"Soft autumn rain\" = Soft1 au-tumn2 rain1 =4? Soft(1)+Autumn(2)+rain(1)=4. Need 5.\n\"Gentle autumn rain\" = Gentle2? Gen-tle =2, autumn2, rain1 =5. Good line1: Gentle(2) au(1)tumn(1) rain(1)=5? Gentle=2, autumn=2, rain=1 total5.\nLine2 7: \"on stone steps\" = on1 stone1 steps1 =3, need 7. \"on the old stone",
+   "finish_reason": "length",
+   "completion_tokens": 256
+  }
+ ],
+ "matches": 8,
+ "total": 8,
+ "diffs": []
+}

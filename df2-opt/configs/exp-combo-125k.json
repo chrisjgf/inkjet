@@ -1,0 +1,2 @@
+{"name": "exp-combo-125k", "base_url": "http://127.0.0.1:8011", "model": "inkling-2-mini", "concurrency": 4,
+ "prefill_lengths": [], "temperature": 1.0, "extra_body": {"top_p": 1.0, "reasoning_effort": "none"}}

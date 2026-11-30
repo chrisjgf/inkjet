@@ -1,0 +1,39 @@
+22:11:18 c1 median 105.19 [165.21, 104.48, 102.01, 105.89, 132.37, 101.81]
+22:11:25 c4 aggregate 204.73
+22:11:26 prefill ~4096 2637.1 tok/s over 3302 tokens
+22:11:35 prefill ~32768 2959.2 tok/s over 25554 tokens
+22:12:25 long {'prompt_tokens': 121190, 'ttft_s': 49.4, 'prefill': 2451.5, 'decode': 100.21, 'retrieval': '3/3'}
+{
+ "name": "cmp-maya",
+ "time": "2026-11-24T22:10:56",
+ "ttft_short_ms": 326.9,
+ "c1_decode": 105.19,
+ "c1_all": [
+  165.21,
+  104.48,
+  102.01,
+  105.89,
+  132.37,
+  101.81
+ ],
+ "c4_aggregate": 204.73,
+ "c4_per_stream": [
+  159.89,
+  105.27,
+  102.71,
+  109.58
+ ],
+ "prefill_4096": 2637.1,
+ "prefill_4096_tokens": 3302,
+ "prefill_32768": 2959.2,
+ "prefill_32768_tokens": 25554,
+ "long": {
+  "prompt_tokens": 121190,
+  "ttft_s": 49.4,
+  "prefill": 2451.5,
+  "decode": 100.21,
+  "retrieval": "3/3"
+ },
+ "ok": true,
+ "flags": []
+}

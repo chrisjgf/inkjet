@@ -1,0 +1,1 @@
+SETS exp-adaptive: code 211.72 prose 168.64 tok/s (n=18+18, T=1.0, seed=42, draft_accept=None)
